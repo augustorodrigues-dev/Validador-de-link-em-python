@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="640" viewBox="0 0 1080 640" role="img" aria-labelledby="titulo descricao">
+  <title id="titulo">Arquitetura LinkCheck na AWS</title>
+  <desc id="descricao">O navegador usa HTTP por meio do ALB. Duas zonas hospedam cada uma uma API e um Worker em contêineres. As APIs publicam tarefas no SQS e gravam pedidos no DynamoDB. Os Workers consultam o portal local por HTTP, consomem o SQS e gravam resultados. O S3 privado distribui o pacote.</desc>
+  <defs>
+    <style>
+      text { font-family: system-ui, sans-serif; fill: #152e27 }
+      .titulo { font-size: 22px; font-weight: 750 }
+      .nome { font-size: 18px; font-weight: 700 }
+      .detalhe { font-size: 14px; fill: #364e47 }
+      .protocolo { font-size: 13px; fill: #285146 }
+      .linha { fill: none; stroke: #376456; stroke-width: 2; }
+      .ponta { fill: #376456; }
+      .caixa { fill: white; stroke: #8eafa3; stroke-width: 1.3; }
+      .zona { fill: #edf6f0; stroke: #99b8aa; stroke-width: 1.3; }
+    </style>
+  </defs>
+  <rect width="1080" height="640" fill="#fff"/>
+  <rect x="22" y="99" width="1036" height="518" rx="19" fill="#f8fbf9" stroke="#b2c7bc"/>
+  <text x="44" y="133" class="titulo">AWS · us-east-1</text>
+  <rect x="430" y="16" width="220" height="45" rx="9" class="caixa"/>
+  <text x="540" y="45" class="nome" text-anchor="middle">Navegador da equipe</text>
+  <path d="M540 61v50" class="linha"/>
+  <path d="M535 104h10l-5 8z" class="ponta"/>
+  <text x="555" y="85" class="protocolo">REST · HTTP :80 · CIDRs autorizados</text>
+  <rect x="385" y="112" width="310" height="55" rx="9" class="caixa"/>
+  <text x="540" y="136" class="nome" text-anchor="middle">Application Load Balancer</text>
+  <text x="540" y="155" class="detalhe" text-anchor="middle">Dois alvos · verificação de saúde</text>
+  <rect x="53" y="222" width="452" height="213" rx="14" class="zona"/>
+  <rect x="575" y="222" width="452" height="213" rx="14" class="zona"/>
+  <text x="72" y="249" class="nome">Zona A · EC2 1</text>
+  <text x="594" y="249" class="nome">Zona B · EC2 2</text>
+  <path d="M540 167v29H279v64m261-64h261v64" class="linha"/>
+  <path d="M274 253h10l-5 8z M796 253h10l-5 8z" class="ponta"/>
+  <text x="553" y="189" class="protocolo">HTTP :8080 · /health</text>
+  <g>
+    <rect x="137" y="261" width="284" height="58" rx="9" class="caixa"/>
+    <text x="279" y="285" class="nome" text-anchor="middle">Contêiner API Flask</text>
+    <text x="279" y="306" class="detalhe" text-anchor="middle">Interface, pedidos e portal /portal</text>
+    <rect x="137" y="360" width="284" height="57" rx="9" class="caixa"/>
+    <text x="279" y="384" class="nome" text-anchor="middle">Contêiner Worker 1</text>
+    <text x="279" y="405" class="detalhe" text-anchor="middle">10 threads · uma página por tarefa</text>
+    <path d="M279 359v-39" class="linha"/>
+    <path d="M274 328h10l-5-8z" class="ponta"/>
+    <text x="291" y="344" class="protocolo">GET HTTP · ponte Docker</text>
+  </g>
+  <g>
+    <rect x="659" y="261" width="284" height="58" rx="9" class="caixa"/>
+    <text x="801" y="285" class="nome" text-anchor="middle">Contêiner API Flask</text>
+    <text x="801" y="306" class="detalhe" text-anchor="middle">Interface, pedidos e portal /portal</text>
+    <rect x="659" y="360" width="284" height="57" rx="9" class="caixa"/>
+    <text x="801" y="384" class="nome" text-anchor="middle">Contêiner Worker 2</text>
+    <text x="801" y="405" class="detalhe" text-anchor="middle">10 threads · uma página por tarefa</text>
+    <path d="M801 359v-39" class="linha"/>
+    <path d="M796 328h10l-5-8z" class="ponta"/>
+    <text x="813" y="344" class="protocolo">GET HTTP · ponte Docker</text>
+  </g>
+  <path d="M279 435v42m522-42v42M202 477h676" class="linha"/>
+  <text x="540" y="464" class="protocolo" text-anchor="middle">API AWS · HTTPS :443 · LabRole</text>
+  <path d="M202 477v24m338-24v24m338-24v24" class="linha"/>
+  <path d="M197 493h10l-5 8z M535 493h10l-5 8z M873 493h10l-5 8z" class="ponta"/>
+  <rect x="52" y="502" width="300" height="91" rx="10" class="caixa"/>
+  <text x="202" y="527" class="nome" text-anchor="middle">SQS Standard · Multi-AZ</text>
+  <text x="202" y="551" class="detalhe" text-anchor="middle">API publica uma mensagem por página</text>
+  <text x="202" y="572" class="detalhe" text-anchor="middle">Workers recebem, renovam e confirmam</text>
+  <rect x="390" y="502" width="300" height="91" rx="10" class="caixa"/>
+  <text x="540" y="527" class="nome" text-anchor="middle">DynamoDB · Multi-AZ</text>
+  <text x="540" y="551" class="detalhe" text-anchor="middle">API possui verificações e lê resultados</text>
+  <text x="540" y="572" class="detalhe" text-anchor="middle">Workers persistem resultados por página</text>
+  <rect x="728" y="502" width="300" height="91" rx="10" class="caixa"/>
+  <text x="878" y="527" class="nome" text-anchor="middle">S3 privado · Multi-AZ</text>
+  <text x="878" y="551" class="detalhe" text-anchor="middle">A CLI publica o pacote</text>
+  <text x="878" y="572" class="detalhe" text-anchor="middle">As EC2 baixam o pacote no boot</text>
+</svg>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Verificação distribuída dos 2.000 links do portal de teste.">
+  <title>LinkCheck · Verificador Distribuído de Links</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script defer src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+<body>
+  <header class="cabecalho">
+    <div class="largura topo">
+      <a class="marca" href="/">Link<span>Check</span></a>
+      <a class="botao secundario" href="/portal" target="_blank" rel="noopener">Abrir portal de teste <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="largura">
+    <section class="entrada" aria-labelledby="titulo">
+      <div>
+        <h1 id="titulo">Verificador distribuído de links</h1>
+        <p>Analise os endereços do portal de teste e acompanhe cada página da verificação.</p>
+      </div>
+      <form id="formulario">
+        <label for="url">URL do portal</label>
+        <div class="campo">
+          <input id="url" type="url" value="{{ url_portal }}" required spellcheck="false">
+          <button type="submit" id="iniciar">Iniciar verificação</button>
+        </div>
+        <div class="acoes">
+          <button type="button" class="secundario" id="repetir" disabled>Repetir com a mesma chave</button>
+          <p id="aviso" role="status"></p>
+        </div>
+      </form>
+    </section>
+
+    <section class="painel andamento" aria-labelledby="titulo-andamento">
+      <div class="linha">
+        <h2 id="titulo-andamento">Verificação atual</h2>
+        <span class="estado" id="estado" role="status">Aguardando pedido</span>
+      </div>
+      <label class="sr" for="progresso">Progresso em páginas</label>
+      <progress id="progresso" max="100" value="0"></progress>
+      <p id="paginas">0 de 20 páginas concluídas</p>
+      <dl class="metadados">
+        <div><dt>Identificador</dt><dd id="verificacao">—</dd></div>
+        <div><dt>Tempo total</dt><dd id="tempo">—</dd></div>
+        <div><dt>Workers</dt><dd id="workers">—</dd></div>
+      </dl>
+    </section>
+
+    <section class="indicadores" aria-label="Indicadores da verificação">
+      <div class="painel cartao"><span>Total de links</span><strong id="total_links">2.000</strong></div>
+      <div class="painel cartao"><span>Analisados</span><strong id="analisados">0</strong></div>
+      <div class="painel cartao validos"><span>Válidos</span><strong id="validos">0</strong></div>
+      <div class="painel cartao quebrados"><span>Quebrados</span><strong id="quebrados">0</strong></div>
+      <div class="painel cartao indisponiveis"><span>Indisponíveis</span><strong id="indisponiveis">0</strong></div>
+      <div class="painel cartao"><span>Concluído</span><strong id="percentual">0%</strong></div>
+    </section>
+
+    <div class="resultados-historico">
+      <section class="painel resultados" aria-labelledby="titulo-resultados">
+        <div class="linha">
+          <h2 id="titulo-resultados">Resultados</h2>
+          <label for="filtro" class="sr">Filtrar classificação</label>
+          <select id="filtro">
+            <option value="">Todas as classificações</option>
+            <option value="VALIDO">Válidos</option>
+            <option value="QUEBRADO">Quebrados</option>
+            <option value="INDISPONIVEL">Indisponíveis</option>
+          </select>
+        </div>
+        <div class="tabela">
+          <table>
+            <thead><tr><th>Página</th><th>URL verificada</th><th>HTTP</th><th>Classificação</th><th>Tempo</th></tr></thead>
+            <tbody id="linhas"><tr><td colspan="5">Os resultados aparecem à medida que as páginas terminam.</td></tr></tbody>
+          </table>
+        </div>
+        <div class="linha navegacao">
+          <span id="faixa">0 links</span>
+          <div>
+            <button type="button" id="anterior" class="secundario" disabled>Anterior</button>
+            <button type="button" id="proxima" class="secundario" disabled>Próxima</button>
+          </div>
+        </div>
+      </section>
+      <aside class="painel historico" aria-labelledby="titulo-historico">
+        <h2 id="titulo-historico">Histórico</h2>
+        <ul id="historico"><li>Carregando…</li></ul>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

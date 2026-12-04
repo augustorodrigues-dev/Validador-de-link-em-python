@@ -1,0 +1,55 @@
+{
+  "instancias": 2,
+  "threads_por_instancia": 10,
+  "latencia_portal_ms": 350,
+  "total_links": 2000,
+  "tempo_total_s": 35.705,
+  "links_por_segundo": 56.015,
+  "verificacao_id": "a3d8c1ff-ed17-5c8e-a66c-1d1985fe5875",
+  "workers": [
+    "i-00b3f4cceac184963",
+    "i-03f9a9a64068cae18"
+  ],
+  "zonas": [
+    "us-east-1a",
+    "us-east-1b"
+  ],
+  "criado_em": "2026-12-03T18:01:37.243+00:00",
+  "concluiu_em": "2026-12-03T18:02:12.948+00:00",
+  "portal": "http://linkcheck-fabio-alb-1086188719.us-east-1.elb.amazonaws.com/portal",
+  "ambiente": "aws",
+  "estados_observados": [
+    "CONCLUIDO"
+  ],
+  "workers_simultaneos_observados": true,
+  "id_repetido": "a3d8c1ff-ed17-5c8e-a66c-1d1985fe5875",
+  "ocorrencias_no_historico": 1,
+  "threads_observadas": [
+    "i-00b3f4cceac184963/pagina_0",
+    "i-00b3f4cceac184963/pagina_1",
+    "i-00b3f4cceac184963/pagina_2",
+    "i-00b3f4cceac184963/pagina_3",
+    "i-00b3f4cceac184963/pagina_4",
+    "i-00b3f4cceac184963/pagina_5",
+    "i-00b3f4cceac184963/pagina_6",
+    "i-00b3f4cceac184963/pagina_7",
+    "i-00b3f4cceac184963/pagina_8",
+    "i-00b3f4cceac184963/pagina_9",
+    "i-03f9a9a64068cae18/pagina_0",
+    "i-03f9a9a64068cae18/pagina_1",
+    "i-03f9a9a64068cae18/pagina_2",
+    "i-03f9a9a64068cae18/pagina_3",
+    "i-03f9a9a64068cae18/pagina_4",
+    "i-03f9a9a64068cae18/pagina_5",
+    "i-03f9a9a64068cae18/pagina_6",
+    "i-03f9a9a64068cae18/pagina_7",
+    "i-03f9a9a64068cae18/pagina_8",
+    "i-03f9a9a64068cae18/pagina_9"
+  ],
+  "estado": "CONCLUIDO",
+  "paginas_concluidas": 20,
+  "analisados": 2000,
+  "validos": 1600,
+  "quebrados": 400,
+  "indisponiveis": 0
+}

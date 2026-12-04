@@ -1,0 +1,29 @@
+{
+  "ambiente": "aws",
+  "id": "cb8a1343-5591-56ef-827c-42843eab8c77",
+  "tempo_total_s": 125.554,
+  "instancia_interrompida": "i-03f9a9a64068cae18",
+  "instancia_restante": "i-00b3f4cceac184963",
+  "pagina_antes_da_falha": {
+    "pagina": "/portal/paginas/04",
+    "pagina_id": "04",
+    "recebido_em": "2026-12-03T19:03:35.113+00:00",
+    "recebimentos": 1,
+    "thread": "pagina_9",
+    "threads_configuradas": 10,
+    "worker_id": "i-03f9a9a64068cae18",
+    "zona": "us-east-1a"
+  },
+  "pagina_recuperada": "04",
+  "recebimentos": 2,
+  "parada_solicitada_em": "2026-12-03T19:03:35.394Z",
+  "parada_aceita_em": "2026-12-03T19:03:36.926Z",
+  "api_restante_observada_em": "2026-12-03T19:03:37.330Z",
+  "concluiu_em": "2026-12-03T19:05:40.354+00:00",
+  "tempo_recuperacao_s": 123.428,
+  "paginas_distintas": 20,
+  "validos": 1600,
+  "quebrados": 400,
+  "indisponiveis": 0,
+  "links_distintos": 2000
+}
